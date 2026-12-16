@@ -466,14 +466,20 @@ end
 -- Copies the race car into the frontend selection while racing. The game uses
 -- this selection for the Next Track loading screen and for the next race, so
 -- the loading screen already shows the car that is driven in the race.
+local synced_frontend_model = nil
+local synced_frontend_skin = nil
 local function sync_frontend_car(model, skin)
     if model == nil or is_busy_screen() then return end
+    if skin ~= nil and skin < 0 then skin = nil end
+    if model == synced_frontend_model and skin == synced_frontend_skin then return end
     if ml.get_frontend_selected_carbox() ~= model then
         ml.set_frontend_selected_carbox(model)
     end
-    if skin ~= nil and skin >= 0 and ml.get_frontend_selected_skin() ~= skin then
+    if skin ~= nil and ml.get_frontend_selected_skin() ~= skin then
         ml.set_frontend_selected_skin(skin)
     end
+    synced_frontend_model = model
+    synced_frontend_skin = skin
 end
 
 -- Puts the last driven car into the race. Used for Next Track, where the game
