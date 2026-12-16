@@ -1,12 +1,8 @@
-### Credits
+### Requirements
 
-- **Xarc** — Creator of RVGL Lua Modloader and Custom GUI Utility.
-- Custom GUI Utility is included with permission from its author.
-
-Special thanks to Xarc for developing these tools and supporting the RVGL modding community.
+- **RVGL Lua Modloader** is needed to load the scripts. Download it here: https://www.revoltworld.net/dl/rvgl-lua-modloader/
+- **Custom GUI Utility** (`mods/custom_gui_utility.lua`) is needed for the panel frame and the car image. It is not included in this repository; download it separately.
 
 ### License
 
 RVGL Garage is released under the MIT License.
-
-The Custom GUI Utility is a separate third-party component and remains credited to its original author.

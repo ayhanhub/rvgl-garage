@@ -7,6 +7,8 @@ Mod, Changeling hilesi kullanıldığında değişen aracı otomatik olarak taki
 
 Bu mod için **RVGL Lua Modloader** gerekir. İndirmek için: https://www.revoltworld.net/dl/rvgl-lua-modloader/
 
+Panelin çerçevesi ve araç görseli için **Custom GUI Utility** scripti (`mods/custom_gui_utility.lua`) gerekir. Bu dosya bu depoda yoktur; ayrıca indirilmelidir.
+
 ### Kurulum
 
 1. RVGL oyun klasörünü bulun. Bu, `rvgl.exe` dosyasının bulunduğu klasördür.
@@ -16,7 +18,6 @@ Bu mod için **RVGL Lua Modloader** gerekir. İndirmek için: https://www.revolt
 Modun `mods` klasöründe bulunması gereken dosyalar:
 
 - `rvgl_garage.lua` — mod scripti
-- `custom_gui_utility.lua` — panel çerçevesi ve araç görseli için kullanılan yardımcı script
 - `images/panel_font.png` — panelin bitmap yazı tipi
 - `images/panel_icons.png` — panel simgeleri
 - `images/spruwire_white.png` — `custom_gui_utility.lua` dosyasının kullandığı çerçeve görseli
@@ -30,7 +31,7 @@ Modun `mods` klasöründe bulunması gereken dosyalar:
    - `mods/rvgl_garage_car.txt` (modun oluşturduğu araç kaydı)
    - `mods/images/panel_font.png`
    - `mods/images/panel_icons.png`
-3. `mods/custom_gui_utility.lua`, `mods/images/spruwire_white.png`, `mods/fonts/tahoma.ttf` ve `mods/fonts/tahomabd.ttf` dosyalarını yalnızca başka bir mod kullanmıyorsa silin.
+3. `mods/images/spruwire_white.png`, `mods/fonts/tahoma.ttf` ve `mods/fonts/tahomabd.ttf` dosyalarını yalnızca başka bir mod kullanmıyorsa silin. `mods/custom_gui_utility.lua` dosyası bu depoya ait değildir; başka bir mod kullanmıyorsa onu da silebilirsin.
 4. Oyunu başlatın. Panel artık görünmez.
 
 ## ENGLISH
@@ -42,6 +43,8 @@ The mod automatically tracks car changes when using the Changeling cheat. It hid
 
 This mod needs the **RVGL Lua Modloader**. Download it here: https://www.revoltworld.net/dl/rvgl-lua-modloader/
 
+The panel frame and the car image need the **Custom GUI Utility** script (`mods/custom_gui_utility.lua`). This file is not part of this repository; download it separately.
+
 ### Installation
 
 1. Find your RVGL game folder. This is the folder that contains `rvgl.exe`.
@@ -51,7 +54,6 @@ This mod needs the **RVGL Lua Modloader**. Download it here: https://www.revoltw
 The mod needs these files in its `mods` folder:
 
 - `rvgl_garage.lua` — the mod script
-- `custom_gui_utility.lua` — helper script used for the panel frame and the car image
 - `images/panel_font.png` — bitmap font of the panel
 - `images/panel_icons.png` — panel icons
 - `images/spruwire_white.png` — frame image used by `custom_gui_utility.lua`
@@ -65,5 +67,5 @@ The mod needs these files in its `mods` folder:
    - `mods/rvgl_garage_car.txt` (saved car record made by the mod)
    - `mods/images/panel_font.png`
    - `mods/images/panel_icons.png`
-3. Delete `mods/custom_gui_utility.lua`, `mods/images/spruwire_white.png`, `mods/fonts/tahoma.ttf` and `mods/fonts/tahomabd.ttf` only if no other mod uses them.
+3. Delete `mods/images/spruwire_white.png`, `mods/fonts/tahoma.ttf` and `mods/fonts/tahomabd.ttf` only if no other mod uses them. `mods/custom_gui_utility.lua` does not belong to this repository; you can delete it too if no other mod uses it.
 4. Start the game. The panel is gone.
