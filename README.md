@@ -3,7 +3,59 @@
 
 Mod, Changeling hilesi kullanıldığında değişen aracı otomatik olarak takip eder. Geri sayım sırasında ve oyun menüleri açıkken paneli gizleyerek ekranın gereksiz yere kapanmasını önler. Son kullandığınız aracı hatırlar ve menüye döndüğünüzde yeniden seçer. Türkçe dâhil 20 dil desteği sunar ve kendine ait bitmap yazı tipi sayesinde özel karakterleri doğru görüntüler. Performans açısından hafif tasarlanmıştır; panel yalnızca araç, renk, dil veya hız birimi değiştiğinde yeniden oluşturulur. Araç istatistikleri, her aracın `parameters.txt` dosyasından okunur; dolayısıyla oyun içi derecelendirmeleri değil, dosyada tanımlanan değerleri gösterir. Çok oyunculu modda test edilmemiştir ve çeviriler için ana dili ilgili dil olan oyuncuların katkıları memnuniyetle karşılanır.
 
+### Kurulum
+
+1. RVGL oyun klasörünü bulun. Bu, `rvgl.exe` dosyasının bulunduğu klasördür.
+2. Bu depodaki `mods` klasörünü oyun klasörüne kopyalayın. Oyun klasöründe zaten bir `mods` klasörü varsa iki klasörü birleştirin.
+3. Oyunu başlatın. Mod yükleyici artık bir script daha yüklemelidir.
+
+Modun `mods` klasöründe bulunması gereken dosyalar:
+
+- `rvgl_garage.lua` — mod scripti
+- `custom_gui_utility.lua` — panel çerçevesi ve araç görseli için kullanılan yardımcı script
+- `images/panel_font.png` — panelin bitmap yazı tipi
+- `images/panel_icons.png` — panel simgeleri
+- `images/spruwire_white.png` — `custom_gui_utility.lua` dosyasının kullandığı çerçeve görseli
+- `fonts/tahoma.ttf` ve `fonts/tahomabd.ttf` — Tahoma yazı tipleri
+
+### Kaldırma
+
+1. Oyunu kapatın.
+2. Oyunun `mods` klasöründen şu dosyaları silin:
+   - `mods/rvgl_garage.lua`
+   - `mods/rvgl_garage_car.txt` (modun oluşturduğu araç kaydı)
+   - `mods/images/panel_font.png`
+   - `mods/images/panel_icons.png`
+3. `mods/custom_gui_utility.lua`, `mods/images/spruwire_white.png`, `mods/fonts/tahoma.ttf` ve `mods/fonts/tahomabd.ttf` dosyalarını yalnızca başka bir mod kullanmıyorsa silin.
+4. Oyunu başlatın. Panel artık görünmez.
+
 ## ENGLISH
 **RVGL Garage** is a Lua mod that displays all the important information about your current car directly on the game screen in Time Trial and Practice modes. It shows the car's image, name, folder, top speed, acceleration, class, engine type, handling, and steering response. The top speed is automatically converted to match the speed unit selected in your game settings (MPH, KPH, or FPM). You can also see the car's current color and the total number of available color options, change its color using the **C** key, and toggle the information panel using the **X** key.
 
 The mod automatically tracks car changes when using the Changeling cheat. It hides the panel during countdowns and while game menus are open to keep the screen clear. It remembers your last-used car and reselects it when you return to the menu. It supports 20 languages, including Turkish, and uses its own bitmap font to display special characters correctly. Designed to be lightweight, the panel is only rebuilt when the car, color, language, or speed unit changes. Car statistics are read from each car's `parameters.txt` file, so the mod displays the values defined in those files rather than in-game ratings. Multiplayer has not been tested, and contributions from native speakers to improve translations are always welcome.
+
+### Installation
+
+1. Find your RVGL game folder. This is the folder that contains `rvgl.exe`.
+2. Copy the `mods` folder of this repository into the game folder. If the game folder already has a `mods` folder, merge the two folders.
+3. Start the game. The mod loader should now list one more script.
+
+The mod needs these files in its `mods` folder:
+
+- `rvgl_garage.lua` — the mod script
+- `custom_gui_utility.lua` — helper script used for the panel frame and the car image
+- `images/panel_font.png` — bitmap font of the panel
+- `images/panel_icons.png` — panel icons
+- `images/spruwire_white.png` — frame image used by `custom_gui_utility.lua`
+- `fonts/tahoma.ttf` and `fonts/tahomabd.ttf` — Tahoma fonts
+
+### Uninstallation
+
+1. Close the game.
+2. Delete these files from the game's `mods` folder:
+   - `mods/rvgl_garage.lua`
+   - `mods/rvgl_garage_car.txt` (saved car record made by the mod)
+   - `mods/images/panel_font.png`
+   - `mods/images/panel_icons.png`
+3. Delete `mods/custom_gui_utility.lua`, `mods/images/spruwire_white.png`, `mods/fonts/tahoma.ttf` and `mods/fonts/tahomabd.ttf` only if no other mod uses them.
+4. Start the game. The panel is gone.
