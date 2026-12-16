@@ -3,6 +3,10 @@
 
 Mod, Changeling hilesi kullanıldığında değişen aracı otomatik olarak takip eder. Geri sayım sırasında ve oyun menüleri açıkken paneli gizleyerek ekranın gereksiz yere kapanmasını önler. Son kullandığınız aracı hatırlar ve menüye döndüğünüzde yeniden seçer. Türkçe dâhil 20 dil desteği sunar ve kendine ait bitmap yazı tipi sayesinde özel karakterleri doğru görüntüler. Performans açısından hafif tasarlanmıştır; panel yalnızca araç, renk, dil veya hız birimi değiştiğinde yeniden oluşturulur. Araç istatistikleri, her aracın `parameters.txt` dosyasından okunur; dolayısıyla oyun içi derecelendirmeleri değil, dosyada tanımlanan değerleri gösterir. Çok oyunculu modda test edilmemiştir ve çeviriler için ana dili ilgili dil olan oyuncuların katkıları memnuniyetle karşılanır.
 
+### Gereksinimler
+
+Bu mod için **RVGL Lua Modloader** gerekir. İndirmek için: https://www.revoltworld.net/dl/rvgl-lua-modloader/
+
 ### Kurulum
 
 1. RVGL oyun klasörünü bulun. Bu, `rvgl.exe` dosyasının bulunduğu klasördür.
@@ -33,6 +37,10 @@ Modun `mods` klasöründe bulunması gereken dosyalar:
 **RVGL Garage** is a Lua mod that displays all the important information about your current car directly on the game screen in Time Trial and Practice modes. It shows the car's image, name, folder, top speed, acceleration, class, engine type, handling, and steering response. The top speed is automatically converted to match the speed unit selected in your game settings (MPH, KPH, or FPM). You can also see the car's current color and the total number of available color options, change its color using the **C** key, and toggle the information panel using the **X** key.
 
 The mod automatically tracks car changes when using the Changeling cheat. It hides the panel during countdowns and while game menus are open to keep the screen clear. It remembers your last-used car and reselects it when you return to the menu. It supports 20 languages, including Turkish, and uses its own bitmap font to display special characters correctly. Designed to be lightweight, the panel is only rebuilt when the car, color, language, or speed unit changes. Car statistics are read from each car's `parameters.txt` file, so the mod displays the values defined in those files rather than in-game ratings. Multiplayer has not been tested, and contributions from native speakers to improve translations are always welcome.
+
+### Requirements
+
+This mod needs the **RVGL Lua Modloader**. Download it here: https://www.revoltworld.net/dl/rvgl-lua-modloader/
 
 ### Installation
 
