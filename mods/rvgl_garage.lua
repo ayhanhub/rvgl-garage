@@ -482,6 +482,31 @@ local function sync_frontend_car(model, skin)
     synced_frontend_skin = skin
 end
 
+-- Writes the race car folder into CarDir1 of the player's profile.ini.
+-- The game takes the car name on the Next Track loading screen from there.
+local last_profile_car_dir = nil
+local function write_profile_car(model)
+    local profile = ml.get_current_profile_name()
+    local folder = ml.get_car_folder_from_model(model)
+    if not profile or not folder or folder == last_profile_car_dir then return end
+    local path = "profiles/" .. profile .. "/profile.ini"
+    if not ml.file_exists(path) then return end
+    local text = ml.read_file(path)
+    if not text then return end
+    local changed = false
+    local new_text = text:gsub('(CarDir1%s*=%s*")([^"]*)(")', function(a, b, c)
+        if b == folder then return a .. b .. c end
+        changed = true
+        return a .. folder .. c
+    end, 1)
+    if changed then
+        ml.write_file(path, new_text)
+        last_profile_car_dir = folder
+    else
+        last_profile_car_dir = folder
+    end
+end
+
 -- Puts the last driven car into the race. Used for Next Track, where the game
 -- starts again with the profile car instead of the car shown on the panel.
 local function apply_last_car_to_race()
@@ -893,6 +918,9 @@ function update(dt)
             last_race_skin = ml.get_car_skin(0)
             save_car_record(last_race_model, last_race_skin)
             sync_frontend_car(last_race_model, last_race_skin)
+            if not is_busy_screen() then
+                write_profile_car(last_race_model)
+            end
         end
     elseif is_busy_screen() then
         -- Loading screen or open menu (for example the pause menu): wait.
