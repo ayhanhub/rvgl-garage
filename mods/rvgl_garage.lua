@@ -375,7 +375,7 @@ end
 
 local function save_car_record(model, skin)
     if model == nil then return end
-    local key = tostring(model) .. "," .. tostring(skin)
+    local key = tostring(model) .. "," .. tostring(skin or -1)
     if key == last_saved_car then return end
     last_saved_car = key
     ml.write_file(CAR_RECORD_PATH, key)
@@ -463,6 +463,19 @@ local function apply_pending_car()
     end
 end
 
+-- Copies the race car into the frontend selection while racing. The game uses
+-- this selection for the Next Track loading screen and for the next race, so
+-- the loading screen already shows the car that is driven in the race.
+local function sync_frontend_car(model, skin)
+    if model == nil or is_busy_screen() then return end
+    if ml.get_frontend_selected_carbox() ~= model then
+        ml.set_frontend_selected_carbox(model)
+    end
+    if skin ~= nil and skin >= 0 and ml.get_frontend_selected_skin() ~= skin then
+        ml.set_frontend_selected_skin(skin)
+    end
+end
+
 -- Puts the last driven car into the race. Used for Next Track, where the game
 -- starts again with the profile car instead of the car shown on the panel.
 local function apply_last_car_to_race()
@@ -474,6 +487,7 @@ local function apply_last_car_to_race()
     if model == nil then return end
     local current = ml.get_car_model(0)
     if current == nil then return end
+    if skin ~= nil and skin < 0 then skin = nil end
     local skin_changed = skin ~= nil and skin ~= ml.get_car_skin(0)
     if current == model and not skin_changed then return end
     ml.set_car_model(0, model)
@@ -872,6 +886,7 @@ function update(dt)
             last_race_model = mid
             last_race_skin = ml.get_car_skin(0)
             save_car_record(last_race_model, last_race_skin)
+            sync_frontend_car(last_race_model, last_race_skin)
         end
     elseif is_busy_screen() then
         -- Loading screen or open menu (for example the pause menu): wait.
