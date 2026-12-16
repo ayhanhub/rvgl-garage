@@ -356,6 +356,8 @@ local was_in_race = false
 local pending_car_model = nil
 local pending_car_skin = nil
 local record_checked = false -- the saved car record was read in the frontend
+local frontend_seen = true -- the frontend was on screen after the last race
+local restore_car_in_race = false -- a race started without the frontend (Next Track): keep the car
 
 -- Saved car record: model id and skin id of the last driven car.
 -- The menu itself can save the car. This file also keeps it when the game is
@@ -425,6 +427,11 @@ end
 function on_race_start()
     refresh_locale()
     reset_state()
+    -- Next Track starts without the frontend: the game loads the profile car,
+    -- so put the last driven car back. apply_last_car_to_race runs in update,
+    -- when the race is active and before the car is recorded again.
+    restore_car_in_race = not frontend_seen
+    frontend_seen = false
 end
 
 function on_level_start()
@@ -454,6 +461,25 @@ local function apply_pending_car()
         pending_car_model = nil
         pending_car_skin = nil
     end
+end
+
+-- Puts the last driven car into the race. Used for Next Track, where the game
+-- starts again with the profile car instead of the car shown on the panel.
+local function apply_last_car_to_race()
+    if not ml.is_in_race() then return end
+    local model, skin = last_race_model, last_race_skin
+    if model == nil then
+        model, skin = load_car_record()
+    end
+    if model == nil then return end
+    local current = ml.get_car_model(0)
+    if current == nil then return end
+    local skin_changed = skin ~= nil and skin ~= ml.get_car_skin(0)
+    if current == model and not skin_changed then return end
+    ml.set_car_model(0, model)
+    if skin ~= nil then ml.set_car_skin(0, skin) end
+    ml.refresh_car(0)
+    ml.log(string.format("rvgl_garage: next track car kept: %d, skin %s", model, tostring(skin)))
 end
 
 -- Reads "Key value" pairs from a parameters.txt text.
@@ -836,6 +862,10 @@ end
 function update(dt)
     -- Remember the current car while racing, in every game mode.
     if ml.is_in_race() then
+        if restore_car_in_race then
+            restore_car_in_race = false
+            apply_last_car_to_race()
+        end
         was_in_race = true
         local mid = ml.get_car_model(0)
         if mid ~= nil then
@@ -848,6 +878,7 @@ function update(dt)
         return
     elseif was_in_race then
         -- Back in the frontend: select the car that was driven last.
+        frontend_seen = true
         was_in_race = false
         record_checked = true
         pending_car_model = last_race_model
@@ -856,6 +887,7 @@ function update(dt)
         return
     else
         -- Fresh start (for example after Alt+F4 in a race): use the saved record.
+        frontend_seen = true
         if not record_checked then
             record_checked = true
             local model, skin = load_car_record()
