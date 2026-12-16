@@ -4,7 +4,7 @@
 -- The panel shows the car box on the left with the car number and the car count, the name line, stat icons with values on the right. --
 -- Press C to change the car color. Press X to show or hide the panel.                                                             --
 -- The panel text follows the game language (ml.get_game_language).                                                                 --
--- The text uses the Tahoma font (mods/fonts/tahomabd.ttf), so Turkish letters work.                                                --
+-- The panel text uses a bitmap font made from DejaVu Sans Bold (mods/fonts/DejaVuSans-Bold.ttf).                           --
 -- ################################################################################################################################ --
 
 -- Utility script(s) inclusion:
@@ -208,14 +208,15 @@ local LOCALES = {
 
 local ENGINE_NAMES = { "Electric", "Glow", "Special" }
 
--- Panel bitmap font (mods/images/panel_font.png), made from Tahoma Bold (tahomabd.ttf).
+-- Panel bitmap font (mods/images/panel_font.png), made from DejaVu Sans Bold (DejaVuSans-Bold.ttf).
+-- DejaVu fonts use a permissive license compatible with the MIT License (see fonts/DejaVuSans-LICENSE.txt).
 -- The modloader TTF text call drops Turkish letters, so the panel uses this bitmap.
 -- It has glyphs for code points 32-126 and 160-383, with height 22 pixels for each row.
 -- FONT_WIDTHS holds the cell width of each glyph, in code point order.
 local FONT_PATH = "mods/images/panel_font.png"
 local FONT_ROW_H = 22
 local FONT_ATLAS_W = 1024
-local FONT_WIDTHS = "6,5,7,12,9,17,11,4,7,7,9,12,5,7,5,9,9,9,9,9,9,9,9,9,9,9,6,6,12,12,12,8,13,10,10,10,11,9,9,11,11,7,8,10,9,13,11,11,10,11,11,9,9,11,10,15,10,10,9,7,9,7,12,9,8,9,9,8,9,9,6,9,9,5,6,9,5,14,9,9,9,9,7,8,6,9,9,13,9,9,8,9,9,9,12,1,5,9,9,9,9,9,9,8,14,8,10,12,1,14,9,8,12,8,8,8,10,9,6,8,8,8,10,16,16,16,8,10,10,10,10,10,10,14,10,9,9,9,9,7,7,7,7,11,11,11,11,11,11,11,12,11,11,11,11,11,10,10,10,9,9,9,9,9,9,14,8,9,9,9,9,5,5,5,5,9,9,9,9,9,9,9,12,9,9,9,9,9,9,9,9,10,9,10,9,10,9,10,8,10,8,10,8,10,8,11,12,11,9,9,9,9,9,9,9,9,9,9,9,11,9,11,9,11,9,11,9,11,9,11,9,7,5,7,5,7,5,7,5,7,5,14,10,8,6,10,9,9,9,5,9,5,9,7,9,7,9,5,11,9,11,9,11,9,11,11,9,11,9,11,9,11,9,15,14,11,7,11,7,11,7,9,8,9,8,9,8,9,8,9,6,9,9,9,6,11,9,11,9,11,9,11,9,11,9,11,9,15,13,10,9,10,9,8,9,8,9,8,5"
+local FONT_WIDTHS = "5,7,8,12,10,15,13,5,7,7,8,12,6,6,6,6,10,10,10,10,10,10,10,10,10,10,6,6,12,12,12,9,14,11,11,11,12,10,10,12,12,6,7,12,9,14,12,12,11,12,11,11,10,12,11,16,11,12,11,7,6,7,12,7,7,10,11,9,11,10,7,11,10,5,6,10,5,15,10,10,11,11,7,9,7,10,10,13,10,10,9,10,6,10,12,5,7,10,10,9,10,6,7,7,14,8,10,12,1,14,7,7,12,7,7,7,11,9,6,7,7,8,10,15,15,15,9,11,11,11,11,11,11,16,11,10,10,10,10,6,6,6,6,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11,11,10,10,10,10,10,10,15,9,10,10,10,10,6,6,6,5,10,10,10,10,10,10,10,12,10,10,10,10,10,10,11,10,11,10,11,10,11,10,11,9,11,9,11,9,11,9,12,13,12,11,10,10,10,10,10,10,10,10,10,10,12,11,12,11,12,11,12,11,12,11,14,12,6,5,6,5,6,5,6,5,6,5,11,10,7,6,12,10,10,9,5,9,5,9,7,9,8,10,7,12,10,12,10,12,10,14,12,10,12,10,12,10,12,10,17,16,11,8,11,7,11,7,11,9,11,9,11,9,11,9,10,7,10,8,10,7,12,10,12,10,12,10,12,10,12,10,12,11,16,13,12,10,12,11,9,11,9,11,9,7"
 
 local FONT_GLYPHS = {}
 for widths in FONT_WIDTHS:gmatch("[^%s]+") do

@@ -6,3 +6,5 @@
 ### License
 
 RVGL Garage is released under the MIT License.
+
+The panel bitmap font (`images/panel_font.png`) is made from DejaVu Sans Bold (`fonts/DejaVuSans-Bold.ttf`). The DejaVu license is permissive and compatible with the MIT License; see `fonts/DejaVuSans-LICENSE.txt`.

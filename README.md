@@ -9,6 +9,8 @@ Bu mod için **RVGL Lua Modloader** gerekir. İndirmek için: https://www.revolt
 
 Panelin çerçevesi ve araç görseli için **Custom GUI Utility** scripti (`mods/custom_gui_utility.lua`) gerekir. Bu dosya bu depoda yoktur; ayrıca indirilmelidir.
 
+Panelin bitmap yazı tipi DejaVu Sans Bold'dan üretilmiştir. DejaVu lisansı izin vericidir ve MIT ile uyumludur; lisans metni `mods/fonts/DejaVuSans-LICENSE.txt` dosyasındadır.
+
 ### Kurulum
 
 1. RVGL oyun klasörünü bulun. Bu, `rvgl.exe` dosyasının bulunduğu klasördür.
@@ -21,7 +23,8 @@ Modun `mods` klasöründe bulunması gereken dosyalar:
 - `images/panel_font.png` — panelin bitmap yazı tipi
 - `images/panel_icons.png` — panel simgeleri
 - `images/spruwire_white.png` — `custom_gui_utility.lua` dosyasının kullandığı çerçeve görseli
-- `fonts/tahoma.ttf` ve `fonts/tahomabd.ttf` — Tahoma yazı tipleri
+- `fonts/DejaVuSans-Bold.ttf` — panel bitmap atlasının üretildiği DejaVu Sans Bold yazı tipi
+- `fonts/DejaVuSans-LICENSE.txt` — DejaVu yazı tipi lisansı
 
 ### Kaldırma
 
@@ -31,7 +34,7 @@ Modun `mods` klasöründe bulunması gereken dosyalar:
    - `mods/rvgl_garage_car.txt` (modun oluşturduğu araç kaydı)
    - `mods/images/panel_font.png`
    - `mods/images/panel_icons.png`
-3. `mods/images/spruwire_white.png`, `mods/fonts/tahoma.ttf` ve `mods/fonts/tahomabd.ttf` dosyalarını yalnızca başka bir mod kullanmıyorsa silin. `mods/custom_gui_utility.lua` dosyası bu depoya ait değildir; başka bir mod kullanmıyorsa onu da silebilirsin.
+3. `mods/images/spruwire_white.png`, `mods/fonts/DejaVuSans-Bold.ttf` ve `mods/fonts/DejaVuSans-LICENSE.txt` dosyalarını yalnızca başka bir mod kullanmıyorsa silin. `mods/custom_gui_utility.lua` dosyası bu depoya ait değildir; başka bir mod kullanmıyorsa onu da silebilirsin.
 4. Oyunu başlatın. Panel artık görünmez.
 
 ## ENGLISH
@@ -45,6 +48,8 @@ This mod needs the **RVGL Lua Modloader**. Download it here: https://www.revoltw
 
 The panel frame and the car image need the **Custom GUI Utility** script (`mods/custom_gui_utility.lua`). This file is not part of this repository; download it separately.
 
+The panel bitmap font is made from DejaVu Sans Bold. The DejaVu license is permissive and compatible with the MIT License; the license text is in `mods/fonts/DejaVuSans-LICENSE.txt`.
+
 ### Installation
 
 1. Find your RVGL game folder. This is the folder that contains `rvgl.exe`.
@@ -57,7 +62,8 @@ The mod needs these files in its `mods` folder:
 - `images/panel_font.png` — bitmap font of the panel
 - `images/panel_icons.png` — panel icons
 - `images/spruwire_white.png` — frame image used by `custom_gui_utility.lua`
-- `fonts/tahoma.ttf` and `fonts/tahomabd.ttf` — Tahoma fonts
+- `fonts/DejaVuSans-Bold.ttf` — DejaVu Sans Bold font used to make the panel bitmap atlas
+- `fonts/DejaVuSans-LICENSE.txt` — DejaVu font license
 
 ### Uninstallation
 
@@ -67,5 +73,5 @@ The mod needs these files in its `mods` folder:
    - `mods/rvgl_garage_car.txt` (saved car record made by the mod)
    - `mods/images/panel_font.png`
    - `mods/images/panel_icons.png`
-3. Delete `mods/images/spruwire_white.png`, `mods/fonts/tahoma.ttf` and `mods/fonts/tahomabd.ttf` only if no other mod uses them. `mods/custom_gui_utility.lua` does not belong to this repository; you can delete it too if no other mod uses it.
+3. Delete `mods/images/spruwire_white.png`, `mods/fonts/DejaVuSans-Bold.ttf` and `mods/fonts/DejaVuSans-LICENSE.txt` only if no other mod uses them. `mods/custom_gui_utility.lua` does not belong to this repository; you can delete it too if no other mod uses it.
 4. Start the game. The panel is gone.
